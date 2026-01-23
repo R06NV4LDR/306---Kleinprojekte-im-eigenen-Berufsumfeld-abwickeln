@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Risikoanalyse – Wüstenszenario: Morsche Hängebrücke (Beispiellösung)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --text:#111; --muted:#666; --light:#f7f7f7; --border:#222;
+      --low:#d7f5d7; --mid:#fff4c2; --high:#ffd6d6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--text); background: #fff; }
+    h1, h2, h3 { margin: 0 0 6mm 0; line-height: 1.25; }
+    h1 { font-size: 18pt; }
+    h2 { font-size: 13pt; margin-top: 2mm; }
+    h3 { font-size: 11pt; margin-top: 2mm; }
+    p, li { font-size: 10pt; line-height: 1.4; margin: 0 0 3mm 0; }
+    .muted { color: var(--muted); }
+    .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 12mm 14mm; background: white; }
+    .card { border: 1px solid var(--border); border-radius: 2mm; padding: 5mm; margin-bottom: 6mm; }
+    .meta-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .meta-item { border: 1px solid var(--border); padding: 3mm; min-height: 16mm; font-size: 10pt; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--border); padding: 3mm; font-size: 9.5pt; vertical-align: top; }
+    th { background: var(--light); }
+    .small { font-size: 9pt; }
+    .foot { font-size: 8.5pt; color: var(--muted); margin-top: 3mm; }
+    .list-tight li { margin-bottom: 2mm; }
+
+    /* Matrix */
+    .matrix { width: 100%; table-layout: fixed; }
+    .matrix th, .matrix td { text-align: center; padding: 6px; }
+    .axis { background: #eee; font-weight: bold; }
+    .cell-low { background: var(--low); }
+    .cell-mid { background: var(--mid); }
+    .cell-high { background: var(--high); }
+
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      .page { padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Seite 1/2 -->
+  <div class="page">
+    <h1>Risikoanalyse – Wüstenszenario: Morsche Hängebrücke (Seite 1/2)</h1>
+
+    <div class="card">
+      <h2>Szenario</h2>
+      <ul class="list-tight">
+        <li>Gruppe: 5 Personen, dehydriert/ohne Wasser, hohe Umgebungstemperatur, Tageslicht neigt sich dem Ende zu (Annahme).</li>
+        <li>Ziel: Sicheres Erreichen des Restaurants ohne Personenschaden.</li>
+        <li>Restriktionen: Breite, lange Schlucht; einzige sichtbare Querungsoption ist eine alte, offensichtlich morsche Fussgänger-Hängebrücke.</li>
+        <li>Annahmen:
+          <ul>
+            <li>Kein kurzfristig verfügbarer Notruf/Empfang.</li>
+            <li>Windböen möglich; fehlende/lockere Bretter.</li>
+            <li>Tragfähigkeit der Brücke ggf. nur für 1 Person gleichzeitig.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="meta-list">
+      <div class="meta-item"><strong>Team:</strong><br>„Wüstenfüchse“ (Beispiel)</div>
+      <div class="meta-item"><strong>Datum:</strong><br>22.10.2025</div>
+      <div class="meta-item"><strong>Rollen:</strong><br>Risk Lead: Lara<br>Scout/Technik: Ben</div>
+      <div class="meta-item"><strong>Rollen (fortg.):</strong><br>Sicherung/Seil: Jonas<br>Zeit/Status: Mira<br>Comms/Protokoll: Tarek</div>
+    </div>
+
+    <div class="card">
+      <h2>Auftrag</h2>
+      <ol class="small">
+        <li>Risiken in den Kategorien Konstruktion/Umwelt, Mensch/Physisch, Prozess/Entscheidung, Extern/Regeln identifizieren.</li>
+        <li>Je Risiko mit W [1–3] (Wahrscheinlichkeit) und A [1–3] (Auswirkung) bewerten.</li>
+        <li>Top‑5 priorisieren.</li>
+        <li>Strategien planen: vermeiden / Notfallplan / akzeptieren; Massnahmen und Frühindikatoren definieren.</li>
+      </ol>
+      <p class="small"><strong>Skalen:</strong> W: 1 niedrig, 2 mittel, 3 hoch. A: 1 gering, 2 mittel, 3 kritisch.</p>
+    </div>
+
+    <div class="card">
+      <h2>Risikoideen (Notizen)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%;">Risiko (Titel)</th>
+            <th style="width:44%;">Kurzbeschreibung</th>
+            <th style="width:16%;">Kategorie</th>
+            <th style="width:5%;">W</th>
+            <th style="width:5%;">A</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Brückenversagen bei Querung</td>
+            <td>Tragseile/Querbalken/bretter geben nach; Absturzrisiko.</td>
+            <td>Konstruktion/Umwelt</td>
+            <td>3</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Mehrpersonen-Belastung</td>
+            <td>Zwei+ Personen gleichzeitig auf der Brücke → Überlastung.</td>
+            <td>Prozess/Entscheidung</td>
+            <td>2</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Starker Wind/Schwingungen</td>
+            <td>Böen verstärken Pendeln; Haltverlust.</td>
+            <td>Konstruktion/Umwelt</td>
+            <td>2</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Fehltritt durch Lücke/lose Planke</td>
+            <td>Tritt ins Leere, Sturz/Verletzung.</td>
+            <td>Konstruktion/Umwelt</td>
+            <td>2</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Erschöpfung/Dehydrierung</td>
+            <td>Schwäche/Schwindel mitten auf der Brücke.</td>
+            <td>Mensch/Physisch</td>
+            <td>3</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Zeitdruck durch Hitze/Tageslicht</td>
+            <td>Kognitive Fehler, riskante Abkürzungen.</td>
+            <td>Prozess/Entscheidung</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Materialimprovisation unzureichend</td>
+            <td>Impro-Handlauf/Seile reissen unter Last.</td>
+            <td>Konstruktion/Umwelt</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Umweg verfehlt Ressource</td>
+            <td>Alternativroute verbraucht Zeit/Energie, Restaurant verpasst.</td>
+            <td>Extern/Navigation</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Einzelner stürzt – Rettung unmöglich</td>
+            <td>Abseilen/Bergen nicht machbar → Folgeschäden.</td>
+            <td>Extern/Notfall</td>
+            <td>1</td>
+            <td>3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="foot">Seite 1/2 | Kontext: Wüstenszenario – Hängebrücke | Hinweis: Annahmen bei Bedarf anpassen.</p>
+  </div>
+
+  <!-- Seite 2/2 -->
+  <div class="page">
+    <h1>Risikoanalyse – Wüstenszenario: Morsche Hängebrücke (Seite 2/2)</h1>
+
+    <div class="card">
+      <h2>3×3 Risiko-Matrix</h2>
+      <p class="small muted">Bewertung: Wahrscheinlichkeit (W) × Auswirkung (A). Farblegende: grün = niedrig, gelb = mittel, rot = hoch.</p>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th class="axis" rowspan="2" style="width: 20%;">Wahrscheinlichkeit (W)</th>
+            <th class="axis" colspan="3">Auswirkung (A)</th>
+          </tr>
+          <tr>
+            <th>1</th><th>2</th><th>3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="axis">3</th>
+            <td class="cell-mid">3×1<br><span class="small">mittel</span></td>
+            <td class="cell-high">3×2<br><span class="small">hoch</span></td>
+            <td class="cell-high">3×3<br><span class="small">hoch</span></td>
+          </tr>
+          <tr>
+            <th class="axis">2</th>
+            <td class="cell-low">2×1<br><span class="small">niedrig</span></td>
+            <td class="cell-mid">2×2<br><span class="small">mittel</span></td>
+            <td class="cell-high">2×3<br><span class="small">hoch</span></td>
+          </tr>
+          <tr>
+            <th class="axis">1</th>
+            <td class="cell-low">1×1<br><span class="small">niedrig</span></td>
+            <td class="cell-low">1×2<br><span class="small">niedrig</span></td>
+            <td class="cell-mid">1×3<br><span class="small">mittel</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small muted">Hinweis: Ordnet jedes Risiko in die Matrix ein und priorisiert Top‑5.</p>
+    </div>
+
+    <div class="card">
+      <h2>Top‑5 Risikoregister (ausführlich)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Risiko</th>
+            <th style="width:9%;">W</th>
+            <th style="width:9%;">A</th>
+            <th style="width:22%;">Strategie</th>
+            <th style="width:38%;">Massnahme (präventiv / Notfallplan)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Brückenversagen bei Querung</td>
+            <td>3</td>
+            <td>3</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Ein‑Person‑Regel; Sichtprüfung (Tragseile/Anker, Querträger, fehlende Bretter); Vorlast‑Test mit Stab/Rucksack.<br>
+              Notfall: Querung sofort abbrechen; Rückzug; Alternativroute suchen.
+            </td>
+          </tr>
+          <tr>
+            <td>Erschöpfung/Dehydrierung</td>
+            <td>3</td>
+            <td>3</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Micro‑Pausen im Schatten; leichteste, trittsicherste Person zuerst; Lastverteilung; Tempo drosseln.<br>
+              Notfall: Querung stoppen; Betroffene sichern/sitzen lassen; kühlende Massnahmen (Tücher/Kleidung).
+            </td>
+          </tr>
+          <tr>
+            <td>Fehltritt durch Lücke/Planke</td>
+            <td>2</td>
+            <td>3</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Trittfolge markieren; jeden Schritt mit Stab testen; Handsicherung am Trageseil/Behelfs‑Handlauf.<br>
+              Notfall: Person fixieren; Erste Hilfe; Rückzug und neu bewerten.
+            </td>
+          </tr>
+          <tr>
+            <td>Starker Wind/Schwingungen</td>
+            <td>2</td>
+            <td>3</td>
+            <td>Notfallplan</td>
+            <td>
+              Präventiv: Windfenster abwarten; ausschliesslich eine Person auf der Brücke; ruhiger Gang, drei Kontaktpunkte.<br>
+              Notfall: In Hocke gehen; Haltepunkte suchen; Rückmarsch bei anhaltenden Böen.
+            </td>
+          </tr>
+          <tr>
+            <td>Mehrpersonen‑Belastung</td>
+            <td>2</td>
+            <td>3</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Strikte Ein‑Person‑Regel; Signalsystem für Ein-/Ausstieg; Mindestabstand.<br>
+              Notfall: Zweite Person tritt zurück; Brücke entlasten; erneute Freigabe erst nach Stabilitätscheck.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="foot">Frühindikatoren: Seilkorrosion, lose/fehlende Bretter, knarzende Geräusche; Böen mit starkem Pendeln am Einstieg; Schwindel/Zittern; Regelverstösse (zwei Personen gleichzeitig).</p>
+    </div>
+
+    <div class="card">
+      <h2>Vorgehensplan & Rollen</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td style="width:50%;">
+              <strong>Vorgehensplan (operativ, kurz)</strong><br>
+              1) 2‑Min‑Check: Brücke visuell prüfen (Seilanker, Hauptseile, Querträger, Bretter), Wind beobachten.<br>
+              2) Reihenfolge: Trittsicherste Person mit leichtem Gepäck zuerst; klare Freigabe-Signale.<br>
+              3) Behelfs‑Handlauf: Tuch/Schal/Seil als Führung, ohne Zusatzlast auf Hauptseilen.<br>
+              4) Trittstrategie: Tragende Bretter; vorher mit Stock testen; drei Kontaktpunkte.<br>
+              5) Abbruchkriterien: Nachgeben, Rissgeräusche, abrutschende Haltepunkte, starke Böen.
+            </td>
+            <td style="width:50%;">
+              <strong>Rollen</strong><br>
+              Risk Lead (Lara): Priorisierung, Go/No‑Go, Abbruchsignale.<br>
+              Scout/Technik (Ben): Brückencheck, Trittfolge markieren.<br>
+              Sicherung/Seil (Jonas): Behelfs‑Handlauf, Position am Ein-/Ausstieg.<br>
+              Zeit/Status (Mira): Windfenster timen, Erschöpfung beobachten.<br>
+              Kommunikation/Protokoll (Tarek): Signale, Freigaben, Notfallruf falls möglich.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="foot">Seite 2/2 | Bildungsszenario: Sicherheit geht vor Zielerreichung. Bei realer Gefahr: Umkehr/Umweg und Hilfe suchen.</p>
+  </div>
+
+  <div class="no-print" style="max-width: 210mm; margin: 12mm auto; padding: 8mm; border-top: 1px solid #ddd;">
+    <h3>Hinweise zum Drucken</h3>
+    <ul>
+      <li>Diese Datei im Browser öffnen, Druckdialog starten, A4 und 100% Skalierung wählen.</li>
+      <li>Optional „Hintergrundgrafiken“ aktivieren, um Matrixfarben zu drucken.</li>
+      <li>Beide Seiten drucken – die Hinweise werden automatisch ausgeblendet.</li>
+    </ul>
+  </div>
+</body>
+</html>
