@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Risikoanalyse – Marshmallow Challenge (Beispiellösung)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { --black:#000; --gray:#666; --light:#f5f5f5; --border:#222;
+      --low:#d7f5d7; --mid:#fff4c2; --high:#ffd6d6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #111; }
+    .page { width: 210mm; min-height: 297mm; padding: 12mm 14mm; margin: 0 auto; background: white; }
+    h1, h2, h3 { margin: 0 0 6mm 0; }
+    h1 { font-size: 18pt; }
+    h2 { font-size: 13pt; margin-top: 4mm; }
+    h3 { font-size: 11pt; margin-top: 2mm; }
+    p, li { font-size: 10pt; line-height: 1.35; margin: 0 0 3mm 0; }
+    .muted { color: var(--gray); }
+    .card { border: 1px solid var(--border); padding: 5mm; border-radius: 2mm; margin-bottom: 6mm; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+    .meta .cell { border: 1px solid var(--border); padding: 3mm; min-height: 18mm; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--border); padding: 3mm; font-size: 9.5pt; vertical-align: top; }
+    th { background: var(--light); }
+    .small { font-size: 9pt; }
+    .foot { font-size: 8.5pt; color: var(--gray); margin-top: 3mm; }
+    .nowrap { white-space: nowrap; }
+
+    /* Risiko-Matrix Styles */
+    .matrix-wrap { display: grid; grid-template-columns: 1fr; gap: 4mm; }
+    .matrix-legend { font-size: 9pt; color: var(--gray); }
+    .matrix { width: 100%; table-layout: fixed; }
+    .matrix th, .matrix td { text-align: center; padding: 6px; }
+    .cell-low { background: var(--low); }
+    .cell-mid { background: var(--mid); }
+    .cell-high { background: var(--high); }
+    .axis { background: #f0f0f0; font-weight: bold; }
+
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body { margin: 0; }
+      .no-print { display: none !important; }
+      .page { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Seite 1/2 -->
+  <div class="page">
+    <h1>Risikoanalyse – Marshmallow Challenge (Seite 1/2)</h1>
+
+    <div class="card">
+      <h2>Szenario</h2>
+      <p>In Teams von 4–5 Personen wird ein freistehender Turm gebaut. Materialien: 20 Spaghetti, 1 Meter Klebeband, 1 Meter Schnur und 1 Marshmallow. Zeit: 18 Minuten. Der Marshmallow muss oben auf dem Turm befestigt sein. Gewertet wird die Höhe eines stabil stehenden Turms zum Zeitpunkt „Stopp“.</p>
+      <ul class="small">
+        <li>Aufbau: kurze Planungsphase, mehrere Bau-Iterationen, abschliessender Stabilitätstest</li>
+        <li>Rollen: Koordination, Bau, Qualitätssicherung/Tests, Zeitwächter</li>
+        <li>Bewertung: Höhe, Stabilität, regelkonforme Nutzung der Materialien</li>
+      </ul>
+      <p class="small">Ziel: Möglichst hoher, stabiler Turm innerhalb der Zeit und gemäss Regeln.</p>
+    </div>
+
+    <div class="meta">
+      <div class="cell"><strong>Gruppe/Team:</strong><br>Team A – Beispiel</div>
+      <div class="cell"><strong>Datum/Klasse:</strong><br>22.10.2025 – 9b</div>
+      <div class="cell"><strong>Rollen & Namen:</strong><br>Risk Lead: Alex<br>Tech/Bau: Sam<br>Comms/Time: Lea</div>
+    </div>
+
+    <div class="card">
+      <h2>Auftrag</h2>
+      <ol class="small">
+        <li>Identifiziert Risiken in den Kategorien Bau/Material, Team/Prozess, Regeln/Externe Abhängigkeiten, Zeit/Umgebung.</li>
+        <li>Bewertet je Risiko mit W [1–3] und A [1–3] (neben dem Risiko notieren).</li>
+        <li>Markiert eure Top-5 Risiken (R1–R5) direkt in der Tabelle „Risikoideen“.</li>
+        <li>Plant Massnahmen: Strategie (vermeiden / Notfallplan / Akzeptieren), Massnahme, Frühindikator.</li>
+      </ol>
+      <p class="small"><strong>Skalen:</strong> W: 1 niedrig, 2 mittel, 3 hoch. A: 1 gering, 2 mittel, 3 kritisch.</p>
+    </div>
+
+    <div class="card">
+      <h2>Risikoideen (Notizen)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%;">Risiko (Titel)</th>
+            <th style="width:45%;">Kurzbeschreibung</th>
+            <th style="width:15%;">Kategorie</th>
+            <th style="width:5%;">W</th>
+            <th style="width:5%;">A</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Turm kollabiert beim Aufsetzen</td>
+            <td>Struktur trägt das Gewicht des Marshmallows nicht und knickt im letzten Schritt ein.</td>
+            <td>Bau/Material</td>
+            <td>3</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Zu späte Tests</td>
+            <td>Erst ganz am Ende aufsetzen/testen → keine Zeit mehr für Anpassungen.</td>
+            <td>Team/Prozess</td>
+            <td>3</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Materialverschwendung</td>
+            <td>Zu viel Klebeband/Spaghetti zu früh verbraucht, keine Reserven für Stützen.</td>
+            <td>Bau/Material</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Instabile Basis</td>
+            <td>Zu schmale/ungerade Basis, Schwerpunkt zu hoch, geringe Standfläche.</td>
+            <td>Bau/Material</td>
+            <td>2</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Unklare Rollen/Kommunikation</td>
+            <td>Alle machen alles, Konflikte oder Doppelarbeit, keine Entscheidungen.</td>
+            <td>Team/Prozess</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Regelverstoss</td>
+            <td>Versehentliche Nutzung verbotener Stützen/anderer Materialien → Disqualifikation.</td>
+            <td>Regeln/Extern</td>
+            <td>1</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Zeit läuft ab</td>
+            <td>Tower steht nicht stabil bei „Stopp“ oder Marshmallow fehlt oben.</td>
+            <td>Zeit/Umgebung</td>
+            <td>2</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Ungleichmässige Lastverteilung</td>
+            <td>Marshmallow drückt einseitig, führt zu Verwindung/Neigung.</td>
+            <td>Bau/Material</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="foot">Seite 1/2 | Kontext: Marshmallow Challenge | Zeitbedarf: 45–50 Minuten</p>
+  </div>
+
+  <!-- Seite 2/2 -->
+  <div class="page">
+    <h1>Risikoanalyse – Marshmallow Challenge (Seite 2/2)</h1>
+
+    <!-- 3x3 Risiko-Matrix -->
+    <div class="card">
+      <h2>3×3 Risiko-Matrix</h2>
+      <div class="matrix-wrap">
+        <div class="matrix-legend">Bewertung: Wahrscheinlichkeit (W) × Auswirkung (A). Farblegende: grün = niedrig, gelb = mittel, rot = hoch.</div>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th class="axis" rowspan="2" style="width: 16%;">Wahrscheinlichkeit (W)</th>
+              <th class="axis" colspan="3">Auswirkung (A)</th>
+            </tr>
+            <tr>
+              <th>1</th><th>2</th><th>3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="axis">3</th>
+              <td class="cell-mid">3×1<br><span class="small">mittel</span></td>
+              <td class="cell-high">3×2<br><span class="small">hoch</span></td>
+              <td class="cell-high">3×3<br><span class="small">hoch</span></td>
+            </tr>
+            <tr>
+              <th class="axis">2</th>
+              <td class="cell-low">2×1<br><span class="small">niedrig</span></td>
+              <td class="cell-mid">2×2<br><span class="small">mittel</span></td>
+              <td class="cell-high">2×3<br><span class="small">hoch</span></td>
+            </tr>
+            <tr>
+              <th class="axis">1</th>
+              <td class="cell-low">1×1<br><span class="small">niedrig</span></td>
+              <td class="cell-low">1×2<br><span class="small">niedrig</span></td>
+              <td class="cell-mid">1×3<br><span class="small">mittel</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="small muted">Hinweis: Ordnet jedes Risiko in die Matrix ein, um eure Top‑5 zu priorisieren.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Top-5 Risikoregister (ausführlich)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Risiko</th>
+            <th style="width:9%;">W</th>
+            <th style="width:9%;">A</th>
+            <th style="width:22%;">Strategie</th>
+            <th style="width:38%;">Massnahme (präventiv / Notfallplan)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Turm kollabiert beim Aufsetzen</td>
+            <td>3</td>
+            <td>3</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Frühzeitig Mini-Prototypen mit Marshmallow testen; Dreiecke/Tragwerke nutzen; Schwerpunkt niedrig halten.<br>
+              Notfallplan: Höhe reduzieren, Stützstreben hinzufügen, Marshmallow teilen und Hülle entfernen, um Gewicht zu optimieren.
+            </td>
+          </tr>
+          <tr>
+            <td>Zu späte Tests</td>
+            <td>3</td>
+            <td>3</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Timeboxen (z. B. alle 4 Minuten Test + Anpassung); klare Checkpoints (Basis / Mittelteil / Spitze).<br>
+              Notfallplan: Sofort auf Minimalhöhe stabilisieren und Abnahme durchführen.
+            </td>
+          </tr>
+          <tr>
+            <td>Instabile Basis</td>
+            <td>2</td>
+            <td>3</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Dreieckige/Quadratische Grundfläche mit Querstreben; Basis zuerst fertigstellen und Drucktest machen.<br>
+              Notfallplan: Zusätzliche Spaghetti als Diagonalstreben, Höhe temporär reduzieren.
+            </td>
+          </tr>
+          <tr>
+            <td>Zeit läuft ab</td>
+            <td>2</td>
+            <td>3</td>
+            <td>Notfallplan</td>
+            <td>
+              Präventiv: Rollen klar zuweisen (Bau, Test, Zeit); 2-Minuten-Endpuffer einplanen.<br>
+              Notfallplan: Sofortige Abnahme der aktuellen stabilen Höhe; Marshmallow sicher befestigen statt weiterbauen.
+            </td>
+          </tr>
+          <tr>
+            <td>Unklare Rollen/Kommunikation</td>
+            <td>2</td>
+            <td>2</td>
+            <td>vermeiden</td>
+            <td>
+              Präventiv: Kick-off in 60 Sekunden: Ziel, Rollen, Handzeichen für Stop/Go; kurze Stand-ups im 4‑Minuten‑Takt.<br>
+              Notfallplan: Risk Lead entscheidet bei Pattsituationen, eine Person übernimmt Triage der Aufgaben.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="foot">Hinweis: Beispiel‑Frühindikatoren: Wackeln bei leichtem Antippen, lange Bauphasen ohne Test, Materialreste < 20%, fehlende Endpufferzeit.</p>
+    </div>
+
+    <div class="card">
+      <h2>Rollen-Check & Pitch-Notizen</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td style="width:33%;"><strong>Risk Lead</strong><br class="small">Priorisierung, Timeboxing, Go/No-Go-Calls</td>
+            <td style="width:33%;"><strong>Technical Analyst</strong><br class="small">Strukturprinzipien (Dreiecke), Lastverteilung, Prototyping</td>
+            <td style="width:34%;"><strong>Stakeholder & Comms</strong><br class="small">Regelcheck, Zeitansagen, klare Signale</td>
+          </tr>
+          <tr>
+            <td colspan="3" style="height: 28mm;">
+              Pitch-Notizen:<br>
+              - 2–3 Iterationen mit echtem Marshmallow-Test einplanen.<br>
+              - Fokus zuerst auf stabiler Basis, dann Höhe.<br>
+              - Material ökonomisch einsetzen: Klebeband als Verbindungen, Schnur für Zug-/Druckausgleich.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="foot">Seite 2/2 | Markiert eure Top‑5 in der „Risikoideen“-Tabelle als R1–R5 und übertragt sie ins Register.</p>
+  </div>
+
+  <div class="no-print" style="max-width: 210mm; margin: 12mm auto; padding: 8mm; border-top: 1px solid #ddd;">
+    <h3>Hinweise zum Drucken</h3>
+    <ul>
+      <li>Diese Datei im Browser öffnen, Druckdialog starten, A4 und 100% Skalierung wählen.</li>
+      <li>Optional „Hintergrundgrafiken“ aktivieren, um Tabellen-Schattierung zu drucken.</li>
+      <li>Beide Seiten drucken; die Hinweise werden automatisch ausgeblendet.</li>
+    </ul>
+  </div>
+</body>
+</html>
